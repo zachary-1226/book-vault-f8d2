@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}编辑/添加图书 - Zachary 的图书保管库{% endblock %}
+
+{% block content %}
+<div class="jumbotron">
+    <h3 class="mb-4" style="font-weight: 700; color: #1e293b;">💾 登记/编辑图书资产</h3>
+    <form method="post" autocomplete="off">
+        {% csrf_token %}
+        <div class="form-row">
+            <div class="form-group col-12">
+                {{form|crispy}}
+            </div>
+        </div>
+        <div class="mt-4 d-flex justify-content-between">
+            <input type="submit" value="保存登记" class="btn btn-success px-4">
+            <div>
+                <input type="reset" value="重置表单" class="btn btn-warning px-4 mr-2">
+                <a href="{% url 'show_url' %}" class="btn btn-light" style="border: 1px solid #cbd5e1; font-weight: 600;">返回列表</a>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}

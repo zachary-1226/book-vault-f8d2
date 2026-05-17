@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "book-vault-f8d2"
+version = "1.0.0"
+authors = [
+    { name = "Zachary", email = "zachary@example.com" }
+]
+description = "A premium private library management system."
+readme = "README.md"
+requires-python = ">=3.8"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Framework :: Django",
+]
+dependencies = [
+    "Django>=4.1.1",
+    "mysqlclient>=2.1.1",
+    "django-crispy-forms>=1.14.0",
+]
+
+[project.urls]
+Homepage = "https://example.com"

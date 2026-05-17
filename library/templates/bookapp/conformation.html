@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block title %}确认删除 - Zachary 的图书保管库{% endblock %}
+
+{% block content %}
+<div class="confirm-card">
+    <div style="font-size: 4rem; margin-bottom: 20px;">⚠️</div>
+    <h3 style="font-weight: 700; color: #ef4444; margin-bottom: 15px;">确认删除此记录吗？</h3>
+    <p style="font-size: 1.1rem; color: #475569; margin-bottom: 30px;">
+        您确定要从保管库中永久移除图书 <strong style="color: #1e293b;">#{{obj.bookid}} {{obj.booknm}}</strong> 的登记记录吗？此操作无法撤销。
+    </p>
+    <form method="post" class="d-flex justify-content-center gap-3">
+        {% csrf_token %}
+        <input type="submit" value="确认删除" class="btn btn-danger px-4 mx-2">
+        <a href="{% url 'show_url' %}" class="btn btn-light px-4 mx-2" style="border: 1px solid #cbd5e1; font-weight: 600;">取消返回</a>
+    </form>
+</div>
+{% endblock %}
